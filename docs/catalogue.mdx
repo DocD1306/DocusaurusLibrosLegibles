@@ -1,0 +1,50 @@
+---
+sidebar_position: 2
+title: Catálogo de Libros
+---
+
+import Catalogue from '@site/src/components/Catalogue';
+import { MemoryRouter } from 'react-router-dom';
+
+# Catálogo de Libros
+
+El componente `Catalogue` es el encargado de gestionar y mostrar la colección completa de libros. Su función principal es permitir la visualización organizada y el filtrado dinámico de los títulos disponibles.
+
+## Funcionamiento Técnico
+
+Este componente es un **Smart Component** que gestiona lógica de estado y rendimiento:
+
+* **Estado de Búsqueda**: Utiliza el hook `useState` para sincronizar el texto ingresado en la `SearchBar` con el estado local `searchTerm`.
+* **Filtrado Optimizado**: Implementa `useMemo` para procesar el filtrado de la lista de libros. Esto asegura que la lógica de búsqueda solo se ejecute cuando el usuario cambia el término, evitando cálculos innecesarios en cada renderizado.
+* **Integración de Datos**: Consume la base de datos local desde `src/data/books.js`.
+
+## Previsualización Interactiva
+
+En el siguiente recuadro puedes probar la funcionalidad de búsqueda en tiempo real. 
+
+<div className="bg-gray-50 p-6 rounded-xl border border-gray-200 shadow-inner">
+  <MemoryRouter>
+    <Catalogue />
+  </MemoryRouter>
+</div>
+
+:::tip Rendimiento
+Gracias a `useMemo`, si el componente se re-renderiza por cambios ajenos a la búsqueda, la lista filtrada se mantiene en memoria sin repetir el proceso de filtrado.
+:::
+
+## Estructura de Código
+
+El componente utiliza una composición de `SearchBar` para la entrada de datos y el componente `Book` para la representación visual de cada elemento.
+
+```jsx
+<section className="catalogue w-full">
+    {filteredBooks.map(book => (
+        <Link key={book.id} to={`/detail/${book.id}`}>
+            <Book 
+                title={book.title} 
+                image={book.image} 
+                synopsis={book.synopsis} 
+            />
+        </Link>
+    ))}
+</section>

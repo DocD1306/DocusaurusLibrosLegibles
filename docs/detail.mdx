@@ -1,0 +1,50 @@
+---
+sidebar_position: 3
+title: Detalle del Libro
+---
+
+import Detail from '@site/src/components/Detail';
+import { MemoryRouter, Routes, Route } from 'react-router-dom';
+
+# Detalle del Libro
+
+El componente `Detail` es una vista de página completa que se encarga de mostrar la ficha técnica detallada de un libro específico. Los datos se recuperan dinámicamente utilizando el parámetro `id` presente en la URL.
+
+## Características Principales
+
+* **Recuperación Dinámica**: Utiliza el hook `useParams` para capturar el ID de la ruta y buscar el objeto correspondiente en la base de datos local (`books.js`).
+* **Navegación de Retorno**: Implementa `useNavigate` para permitir al usuario regresar a la vista anterior (catálogo o búsqueda) mediante un botón de "Volver".
+* **Sugerencias Inteligentes**: Genera una sección de "Libros Relacionados" seleccionando aleatoriamente 3 títulos de la colección, excluyendo siempre el libro que se está visualizando actualmente.
+* **Experiencia de Usuario**: Incluye un efecto de scroll automático (`window.scrollTo`) que se dispara cada vez que cambia el ID del libro, asegurando que la nueva ficha aparezca desde la parte superior.
+
+## Previsualización en Vivo (Libro ID: 1)
+
+Para que el componente funcione en esta documentación, simulamos una entrada en el historial de navegación hacia la ruta `/detail/1`.
+
+<div className="bg-white p-6 border border-gray-200 shadow-sm rounded-xl">
+  <MemoryRouter initialEntries={['/detail/1']}>
+      {/* En v5, ponemos el componente como hijo o con la prop component */}
+      <Route path="/detail/:id">
+        <Detail />
+      </Route>
+  </MemoryRouter>
+</div>
+
+:::info Scroll Automático
+Si notas que la página de documentación se desplaza hacia arriba al cargar esta sección, es señal de que el `useEffect` de scroll del componente está funcionando correctamente.
+:::
+
+## Especificaciones de las Props
+
+A diferencia de otros componentes, `Detail` no recibe props directas, sino que consume información de dos fuentes:
+1.  **URL**: A través de `react-router-dom`.
+2.  **Estado Global/Data**: Importando directamente el array de objetos desde `books.js`.
+
+## Accesibilidad (A11y)
+
+Se han aplicado las siguientes mejores prácticas para asegurar que la información sea accesible:
+
+* **Puntos de Referencia**: La información del libro está envuelta en un `<article>`, mientras que las sugerencias se encuentran en una `role="region"`.
+* **Encabezados**: El título del libro (`h1`) actúa como el identificador principal de la sección mediante `aria-labelledby`.
+* **Contraste y Multimedia**: Las imágenes incluyen textos alternativos descriptivos y se agrupan en etiquetas `<figure>` con `<figcaption>` oculto visualmente (`sr-only`) pero disponible para tecnologías de asistencia.
+* **Navegación por Teclado**: El botón "Volver" incluye un `aria-label` descriptivo para clarificar su función.
